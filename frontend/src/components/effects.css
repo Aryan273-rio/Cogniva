@@ -1,0 +1,54 @@
+/* ---------- 3D tilt card ---------- */
+
+.tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform .4s cubic-bezier(.22, .8, .2, 1), border-color .3s, box-shadow .5s cubic-bezier(.22, .8, .2, 1);
+}
+
+.tilt-card:hover {
+  box-shadow: 0 34px 70px -34px rgba(233, 194, 92, .32);
+}
+
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  transition: opacity .3s;
+}
+
+.tilt-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- Cursor glow ---------- */
+
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(circle, rgba(233, 194, 92, .06), transparent 62%);
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor-glow { display: none; }
+}
+
+/* Space between the dashboard heading and its cards */
+.container > .cards {
+  margin-top: 56px;
+}

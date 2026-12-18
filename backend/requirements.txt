@@ -1,0 +1,17 @@
+fastapi==0.139.0
+uvicorn==0.51.0
+motor==3.7.1
+pymongo==4.17.0
+pydantic==2.13.4
+pydantic-settings==2.14.2
+python-jose==3.5.0
+passlib==1.7.4
+bcrypt==3.2.2
+python-multipart==0.0.32
+python-dotenv==1.2.2
+pymupdf==1.28.0
+# New Google SDK (replaces deprecated google-generativeai).
+# Pin the exact version you install: run `pip show google-genai` and paste it here.
+google-genai==1.75.0
+email-validator==2.3.0
+openai==1.109.1

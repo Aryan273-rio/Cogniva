@@ -1,0 +1,286 @@
+/* ---------- Upload demo: a 12-second loop ----------
+   0-12%   file appears in the drop box
+   12-34%  upload progress fills
+   34-56%  "Summarising" status
+   56-92%  summary written line by line
+   92-100% fades out and the loop starts again                       */
+
+.ud {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px;
+  background: var(--ink-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  box-shadow: 0 40px 80px -40px rgba(233, 194, 92, .18);
+}
+
+.ud-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--step--1);
+  color: var(--margin);
+}
+
+.ud-status {
+  position: relative;
+  display: inline-block;
+  min-width: 11ch;
+  text-align: right;
+  color: var(--paper);
+  font-weight: 500;
+}
+
+.ud-status span {
+  position: absolute;
+  right: 0;
+  top: 0;
+  white-space: nowrap;
+  opacity: 0;
+  animation: ud-status 12s linear infinite;
+}
+
+.ud-status .s1 { animation-name: ud-s1; }
+.ud-status .s2 { animation-name: ud-s2; }
+.ud-status .s3 { animation-name: ud-s3; }
+
+/* Drop box with the file */
+.ud-drop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 84px;
+  padding: 18px;
+  border: 1px dashed var(--rule-strong);
+  border-radius: var(--radius);
+  animation: ud-drop 12s ease-in-out infinite;
+}
+
+.ud-file {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: ud-file 12s cubic-bezier(.22, .8, .2, 1) infinite;
+}
+
+.ud-file-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: .85rem;
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: 3px;
+  clip-path: polygon(0 0, 72% 0, 100% 22%, 100% 100%, 0 100%);
+}
+
+.ud-file-name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ud-file-name strong {
+  font-weight: 500;
+  color: var(--paper);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ud-file-name span {
+  font-size: var(--step--1);
+  color: var(--margin);
+}
+
+.ud-empty {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: var(--step--1);
+  color: var(--margin);
+  animation: ud-empty 12s linear infinite;
+}
+
+/* Progress */
+.ud-progress {
+  height: 4px;
+  background: var(--rule);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.ud-progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--highlight);
+  border-radius: 999px;
+  animation: ud-progress 12s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+
+/* Summary */
+.ud-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  opacity: 0;
+  animation: ud-summary 12s linear infinite;
+}
+
+.ud-summary-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--paper);
+}
+
+.ud-line {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: var(--margin);
+  opacity: 0;
+  transform: translateX(-6px);
+  hanging-punctuation: first;
+}
+
+.ud-line b {
+  font-weight: 500;
+  color: var(--paper);
+  background: linear-gradient(var(--highlight), var(--highlight)) no-repeat 0 88% / 0% 34%;
+  animation: ud-mark 12s linear infinite;
+}
+
+.ud-line.l1 { animation: ud-l1 12s cubic-bezier(.22, .8, .2, 1) infinite; }
+.ud-line.l2 { animation: ud-l2 12s cubic-bezier(.22, .8, .2, 1) infinite; }
+.ud-line.l3 { animation: ud-l3 12s cubic-bezier(.22, .8, .2, 1) infinite; }
+
+/* ---------- Keyframes ---------- */
+
+@keyframes ud-drop {
+  0%, 100% { border-color: var(--rule-strong); }
+  12%, 30% { border-color: var(--highlight); }
+  40% { border-color: var(--rule-strong); }
+}
+
+@keyframes ud-file {
+  0%, 1% { opacity: 0; transform: translateY(10px); }
+  9%, 88% { opacity: 1; transform: translateY(0); }
+  96%, 100% { opacity: 0; transform: translateY(0); }
+}
+
+@keyframes ud-empty {
+  0%, 8% { opacity: 1; }
+  10%, 100% { opacity: 0; }
+}
+
+@keyframes ud-progress {
+  0%, 11% { width: 0; }
+  34% { width: 100%; }
+  96%, 100% { width: 100%; opacity: 0; }
+}
+
+@keyframes ud-status {
+  0%, 100% { opacity: 0; }
+}
+
+@keyframes ud-s1 {
+  0%, 11% { opacity: 0; }
+  12%, 32% { opacity: 1; }
+  34%, 100% { opacity: 0; }
+}
+
+@keyframes ud-s2 {
+  0%, 33% { opacity: 0; }
+  34%, 54% { opacity: 1; }
+  56%, 100% { opacity: 0; }
+}
+
+@keyframes ud-s3 {
+  0%, 55% { opacity: 0; }
+  56%, 90% { opacity: 1; }
+  93%, 100% { opacity: 0; }
+}
+
+@keyframes ud-summary {
+  0%, 55% { opacity: 0; }
+  58%, 90% { opacity: 1; }
+  96%, 100% { opacity: 0; }
+}
+
+@keyframes ud-l1 {
+  0%, 57% { opacity: 0; transform: translateX(-6px); }
+  62%, 90% { opacity: 1; transform: translateX(0); }
+  96%, 100% { opacity: 0; transform: translateX(0); }
+}
+
+@keyframes ud-l2 {
+  0%, 66% { opacity: 0; transform: translateX(-6px); }
+  71%, 90% { opacity: 1; transform: translateX(0); }
+  96%, 100% { opacity: 0; transform: translateX(0); }
+}
+
+@keyframes ud-l3 {
+  0%, 75% { opacity: 0; transform: translateX(-6px); }
+  80%, 90% { opacity: 1; transform: translateX(0); }
+  96%, 100% { opacity: 0; transform: translateX(0); }
+}
+
+@keyframes ud-mark {
+  0%, 80% { background-size: 0% 34%; }
+  86%, 92% { background-size: 100% 34%; }
+  96%, 100% { background-size: 0% 34%; }
+}
+
+/* ---------- Reduced motion: show the finished state, no loop ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ud-file,
+  .ud-summary,
+  .ud-line,
+  .ud-line b,
+  .ud-progress-fill,
+  .ud-status span,
+  .ud-empty,
+  .ud-drop {
+    animation: none !important;
+  }
+
+  .ud-file,
+  .ud-summary,
+  .ud-line {
+    opacity: 1;
+    transform: none;
+  }
+
+  .ud-progress-fill {
+    width: 100%;
+  }
+
+  .ud-line b {
+    background-size: 100% 34%;
+  }
+
+  .ud-status .s3 {
+    opacity: 1;
+  }
+
+  .ud-empty {
+    opacity: 0;
+  }
+}

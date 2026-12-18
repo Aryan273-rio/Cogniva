@@ -1,0 +1,189 @@
+/* ---------- Auth pages: form beside a short guide ---------- */
+
+.auth-layout {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: clamp(40px, 8vh, 96px) clamp(20px, 4vw, 48px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(40px, 7vw, 96px);
+  align-items: center;
+}
+
+.auth-layout .form-container {
+  margin: 0;
+  max-width: 440px;
+  width: 100%;
+}
+
+.auth-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-left: 32px;
+  border-left: 2px solid var(--highlight);
+}
+
+.auth-aside h2 {
+  font-size: var(--step-3);
+  max-width: 14ch;
+}
+
+.auth-aside ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.auth-aside li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.auth-aside li strong {
+  font-weight: 600;
+  color: var(--paper);
+}
+
+.auth-aside li span {
+  font-size: var(--step--1);
+  color: var(--margin);
+}
+
+/* ---------- Upload page: form beside a guide ---------- */
+
+.upload-layout {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: clamp(40px, 6vw, 80px) clamp(20px, 4vw, 48px) clamp(64px, 9vw, 120px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 88px);
+  align-items: start;
+}
+
+.upload-layout h1 {
+  font-size: var(--step-4);
+  margin-bottom: 16px;
+}
+
+.upload-layout > div > p {
+  font-size: var(--step-1);
+  margin-bottom: 40px;
+}
+
+.upload-dropzone {
+  position: relative;
+  border: 1px dashed var(--rule-strong);
+  border-radius: var(--radius);
+  padding: 56px 28px;
+  text-align: center;
+  background: var(--ink-raised);
+  transition: border-color .25s, background-color .25s;
+}
+
+.upload-dropzone.is-dragging {
+  border-color: var(--highlight);
+  background: rgba(233, 194, 92, .07);
+}
+
+.upload-layout .upload-dropzone input[type="file"] {
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  color: var(--margin);
+  text-align: center;
+}
+
+.upload-dropzone-hint {
+  margin-top: 12px;
+  font-size: var(--step--1);
+  color: var(--margin);
+}
+
+.upload-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 36px;
+  background: var(--ink-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+
+.upload-aside h2 {
+  font-size: var(--step-2);
+}
+
+.upload-aside ol {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.upload-aside ol li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 14px;
+  align-items: baseline;
+}
+
+.upload-aside ol li b {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--step-1);
+  color: var(--highlight);
+}
+
+.upload-aside ol li span {
+  font-size: var(--step--1);
+  color: var(--margin);
+}
+
+.upload-limits {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  border-top: 1px solid var(--rule);
+  padding-top: 24px;
+}
+
+.upload-limits div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.upload-limits strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--step-2);
+  color: var(--paper);
+}
+
+.upload-limits span {
+  font-size: var(--step--1);
+  color: var(--margin);
+}
+
+@media (max-width: 860px) {
+  .auth-layout,
+  .upload-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .auth-aside {
+    padding-left: 0;
+    border-left: none;
+    border-top: 2px solid var(--highlight);
+    padding-top: 28px;
+  }
+}
