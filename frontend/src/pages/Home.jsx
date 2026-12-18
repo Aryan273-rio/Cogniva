@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import UploadDemo from "../components/UploadDemo";
+import TiltCard from "../components/TiltCard";
+import BeforeAfter from "../components/BeforeAfter";
+import DitherBackground from "../components/DitherBackground";
 import "./home.css";
 
 const steps = [
@@ -80,6 +83,7 @@ function Home() {
     return (
         <div className="home">
             <section className="home-hero">
+                <DitherBackground />
                 <div className="home-hero-copy">
                     <h1>Welcome to Cogniva</h1>
                     <p className="home-lede">Your AI-powered study workspace.</p>
@@ -98,7 +102,9 @@ function Home() {
                 </div>
 
                 <div className="home-hero-demo">
-                    <UploadDemo />
+                    <TiltCard>
+                        <UploadDemo />
+                    </TiltCard>
                 </div>
             </section>
 
@@ -113,6 +119,34 @@ function Home() {
                         </li>
                     ))}
                 </ol>
+            </section>
+
+            <section className="home-band">
+                <h2>See the difference</h2>
+                <p className="home-intro">Drag the handle. Messy notes on the left, a study-ready summary on the right.</p>
+                <BeforeAfter
+                    before={
+                        <div className="ba-notes">
+                            {"mitochondria = powerhouse?? \n"}
+                            {"ATP... respiration, glycolysis first?\n"}
+                            {"krebs cycle (check slides)\n"}
+                            {"inner membrane - folds? cristae\n"}
+                            {"exam prob. see p.12 "}
+                            <mark>importance??</mark>
+                        </div>
+                    }
+                    after={
+                        <div>
+                            <h3>Summary</h3>
+                            <ul>
+                                <li><b>Mitochondria</b> produce most of the cell's ATP.</li>
+                                <li><b>Cellular respiration</b> runs in stages, including glycolysis and the Krebs cycle.</li>
+                                <li><b>Cristae</b> are the folds of the inner membrane that increase surface area.</li>
+                                <li><b>Exam tip:</b> know where each stage of respiration happens.</li>
+                            </ul>
+                        </div>
+                    }
+                />
             </section>
 
             <section className="home-band">

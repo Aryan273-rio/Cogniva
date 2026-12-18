@@ -1,0 +1,18 @@
+/* Spotlight and gentle tilt on cards across Documents, Quiz, Flashcards and Analytics */
+
+.is-spot {
+  position: relative;
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .35s cubic-bezier(.22, .8, .2, 1), border-color .3s, box-shadow .5s cubic-bezier(.22, .8, .2, 1);
+  border-color: var(--rule-strong);
+  box-shadow: 0 30px 60px -34px rgba(233, 194, 92, .25);
+}
+
+.is-spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(233, 194, 92, .13), transparent 60%);
+}

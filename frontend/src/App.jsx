@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
+import CardEffects from "./components/CardEffects";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 import Home from "./pages/Home";
@@ -29,6 +30,8 @@ function App() {
         <BrowserRouter>
 
             <Navbar />
+
+            <CardEffects />
 
             <Routes>
 

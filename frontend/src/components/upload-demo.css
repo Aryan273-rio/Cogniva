@@ -284,3 +284,60 @@
     opacity: 0;
   }
 }
+
+/* ---------- Exploded view: layers lift apart on hover ---------- */
+
+.tilt-content:has(> .ud) {
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+
+.ud {
+  transform-style: preserve-3d;
+  transition: background-color .5s, border-color .5s, box-shadow .5s;
+}
+
+.ud-head,
+.ud-drop,
+.ud-progress,
+.ud-summary {
+  transition: transform .6s cubic-bezier(.22, .8, .2, 1), background-color .5s, box-shadow .5s;
+}
+
+.ud:hover {
+  background-color: var(--ink);
+  border-color: var(--rule);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .8);
+}
+
+.ud:hover .ud-head {
+  transform: translate3d(0, 0, 16px);
+}
+
+.ud:hover .ud-drop {
+  transform: translate3d(0, 0, 36px);
+  background-color: var(--ink-raised);
+  box-shadow: 0 24px 40px -22px rgba(0, 0, 0, .8);
+}
+
+.ud:hover .ud-progress {
+  transform: translate3d(0, 0, 52px);
+}
+
+.ud:hover .ud-summary {
+  transform: translate3d(0, 0, 70px);
+  padding: 18px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background-color: var(--ink-raised);
+  box-shadow: 0 30px 50px -22px rgba(0, 0, 0, .8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ud:hover .ud-head,
+  .ud:hover .ud-drop,
+  .ud:hover .ud-progress,
+  .ud:hover .ud-summary {
+    transform: none;
+  }
+}

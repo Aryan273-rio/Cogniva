@@ -127,3 +127,36 @@ p {
     filter: blur(28px);
   }
 }
+
+/* ---------- Venom-style button fill ---------- */
+
+button {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--highlight);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .45s var(--ease);
+}
+
+button:hover:not(:disabled)::before {
+  transform: scaleX(1);
+}
+
+button:hover:not(:disabled) {
+  color: var(--highlight-ink) !important;
+  background-color: transparent;
+}
+
+button:active:not(:disabled)::before {
+  transform: scaleX(1);
+  filter: brightness(.92);
+}

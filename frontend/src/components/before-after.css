@@ -1,0 +1,141 @@
+/* ---------- Before / after comparison slider ---------- */
+
+.ba {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  aspect-ratio: 16 / 10;
+  min-height: 300px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--ink-raised);
+  touch-action: pan-y;
+  user-select: none;
+  cursor: ew-resize;
+}
+
+.ba-panel {
+  position: absolute;
+  inset: 0;
+  padding: clamp(24px, 4vw, 40px);
+  padding-top: 56px;
+  overflow: hidden;
+}
+
+.ba-before {
+  background: var(--ink-sunk);
+  clip-path: inset(0 50% 0 0);
+  z-index: 1;
+}
+
+.ba-after {
+  background: var(--ink-raised);
+}
+
+.ba-panel p,
+.ba-panel li {
+  font-size: var(--step--1);
+  line-height: 1.6;
+  color: var(--margin);
+  max-width: none;
+}
+
+/* Before: messy, handwritten-feeling notes */
+.ba-before .ba-notes {
+  font-family: var(--font-ui);
+  color: var(--margin);
+  white-space: pre-wrap;
+  transform: rotate(-.4deg);
+  letter-spacing: .01em;
+}
+
+.ba-before .ba-notes mark {
+  background: transparent;
+  color: var(--paper);
+  text-decoration: underline wavy var(--pencil);
+  text-underline-offset: 4px;
+}
+
+/* After: the structured result */
+.ba-after h3 {
+  font-size: var(--step-1);
+  margin-bottom: 14px;
+}
+
+.ba-after ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ba-after li {
+  padding-left: 16px;
+  border-left: 2px solid var(--highlight);
+  color: var(--paper);
+}
+
+.ba-after li b {
+  font-weight: 500;
+  color: var(--highlight);
+}
+
+/* Divider and handle */
+.ba-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--highlight);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ba-handle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--highlight);
+  box-shadow: 0 0 0 6px rgba(233, 194, 92, .15), 0 10px 30px rgba(0, 0, 0, .5);
+  background-image:
+    linear-gradient(var(--highlight-ink), var(--highlight-ink)) center / 2px 14px no-repeat,
+    radial-gradient(circle at 50% 50%, transparent 0 0);
+}
+
+.ba:focus-within .ba-handle::after,
+.ba-handle:focus-visible::after {
+  outline: 2px solid var(--paper);
+  outline-offset: 3px;
+}
+
+/* Labels */
+.ba-label {
+  position: absolute;
+  top: 16px;
+  z-index: 3;
+  padding: 4px 10px;
+  font-size: var(--step--1);
+  font-weight: 500;
+  color: var(--paper);
+  background: rgba(20, 18, 15, .85);
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.ba-label-before { left: 16px; }
+.ba-label-after { right: 16px; }
+
+@media (max-width: 640px) {
+  .ba {
+    aspect-ratio: auto;
+    min-height: 360px;
+  }
+}

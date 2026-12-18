@@ -422,3 +422,15 @@
     min-height: 0;
   }
 }
+
+/* Hero layering: dither sits behind, copy and demo sit above */
+.home-hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.home-hero-copy,
+.home-hero-demo {
+  position: relative;
+  z-index: 1;
+}
