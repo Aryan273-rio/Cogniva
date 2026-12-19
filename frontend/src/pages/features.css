@@ -1,0 +1,522 @@
+/* ---------- AI Tutor: saved chats sidebar ---------- */
+
+.chat-shell {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  max-width: 1180px;
+  min-height: calc(100svh - 96px);
+  margin: 0 auto;
+  border-top: 1px solid var(--rule);
+}
+
+.chat-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 16px;
+  border-right: 1px solid var(--rule);
+  min-width: 0;
+}
+
+.chat-sidebar-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chat-sidebar-actions .back-link {
+  margin: 0;
+  padding: 6px 2px;
+}
+
+.chat-sidebar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+}
+
+.chat-sidebar-empty {
+  font-size: var(--step--1);
+  color: var(--margin);
+  padding: 8px 4px;
+}
+
+.chat-session {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: var(--radius);
+  border-left: 2px solid transparent;
+}
+
+.chat-session.is-active {
+  background: var(--ink-raised);
+  border-left-color: var(--highlight);
+}
+
+.chat-session-open {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 12px;
+  text-align: left;
+  white-space: normal;
+  background: transparent;
+  color: var(--paper);
+  border: 1px solid transparent;
+  font-weight: 500;
+}
+
+.chat-session-open:hover:not(:disabled) {
+  background: transparent;
+  color: var(--paper);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.chat-session-title {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--step--1);
+}
+
+.chat-session-date {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--margin);
+}
+
+.chat-session-delete {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+  line-height: 1;
+  background: transparent;
+  color: var(--margin);
+  border: 1px solid transparent;
+  border-radius: 50%;
+}
+
+.chat-session-delete:hover:not(:disabled) {
+  background: transparent;
+  color: var(--pencil);
+  border-color: var(--pencil);
+  box-shadow: none;
+}
+
+.chat-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 24px clamp(20px, 3vw, 40px) 32px;
+}
+
+.chat-main-header h1 {
+  font-size: var(--step-3);
+  margin-bottom: 20px;
+}
+
+.chat-thread {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-height: 320px;
+  padding-bottom: 16px;
+}
+
+.chat-thread .user-message,
+.chat-thread .ai-message {
+  max-width: 72ch;
+}
+
+.chat-thread .ai-message {
+  font-family: var(--font-display);
+  white-space: normal;
+}
+
+.chat-thread .ai-message > strong,
+.chat-thread .user-message > strong {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-ui);
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--margin);
+}
+
+.chat-thread .user-message p {
+  margin: 0;
+  max-width: none;
+  color: var(--paper);
+  font-family: var(--font-ui);
+  font-size: var(--step-0);
+}
+
+.chat-empty h3 {
+  font-size: var(--step-2);
+  margin-bottom: 10px;
+}
+
+.chat-empty ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.chat-empty li {
+  padding-left: 14px;
+  border-left: 2px solid var(--highlight);
+  color: var(--paper);
+}
+
+.chat-form {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+}
+
+.chat-form input {
+  flex: 1;
+}
+
+.chat-form button[type="submit"] {
+  flex-shrink: 0;
+}
+
+/* ---------- Flashcards: saved cards ---------- */
+
+.flashcard-text {
+  font-size: 1.35rem;
+}
+
+.saved-panel {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--rule);
+}
+
+.saved-panel h2 {
+  font-size: var(--step-2);
+  margin-bottom: 18px;
+}
+
+.saved-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.saved-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  background: var(--ink-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+
+.saved-card-label {
+  font-size: var(--step--1);
+  color: var(--margin);
+}
+
+.saved-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.saved-card-actions button {
+  padding: 9px 14px;
+}
+
+.flashcard-empty {
+  padding: 40px 0;
+  color: var(--margin);
+}
+
+/* ---------- Quiz history ---------- */
+
+.features-page {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: clamp(32px, 5vw, 64px) clamp(20px, 4vw, 48px) clamp(56px, 8vw, 96px);
+}
+
+.features-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.features-header h1 {
+  font-size: var(--step-3);
+}
+
+.features-header p {
+  margin-top: 6px;
+  font-size: var(--step--1);
+}
+
+.attempt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.attempt-card {
+  background: var(--ink-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+}
+
+.attempt-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 20px;
+}
+
+.attempt-number {
+  display: block;
+  font-weight: 600;
+}
+
+.attempt-date {
+  display: block;
+  font-size: var(--step--1);
+  color: var(--margin);
+}
+
+.attempt-score {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: var(--step--1);
+  color: var(--margin);
+}
+
+.attempt-score strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--step-2);
+  color: var(--highlight);
+}
+
+.review-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rule);
+}
+
+.review-item {
+  padding-left: 16px;
+  border-left: 3px solid var(--rule-strong);
+}
+
+.review-item.is-correct { border-left-color: var(--sage); }
+.review-item.is-wrong { border-left-color: var(--pencil); }
+
+.review-question {
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+}
+
+.review-item p {
+  margin: 0 0 4px;
+  max-width: none;
+  font-size: var(--step--1);
+  color: var(--paper);
+}
+
+.review-item p span {
+  font-weight: 600;
+  color: var(--margin);
+}
+
+@media (max-width: 800px) {
+  .chat-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chat-sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .chat-sidebar-list {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .chat-session {
+    flex-shrink: 0;
+  }
+
+  .attempt-summary {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .attempt-summary button {
+    grid-column: 1 / -1;
+  }
+}
+
+/* "Back to document" in the tutor sidebar should read as a text link, not a button */
+.chat-sidebar-actions .back-link {
+  background: transparent;
+  color: var(--margin);
+  border: 1px solid transparent;
+  box-shadow: none;
+  font-weight: 400;
+  text-align: left;
+}
+
+.chat-sidebar-actions .back-link::before {
+  display: none;
+}
+
+.chat-sidebar-actions .back-link:hover:not(:disabled) {
+  background: transparent;
+  color: var(--paper);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* ---------- Analytics: weak topics and topic accuracy ----------
+   Note: the analytics page's own grid and card styles are in index.css */
+
+.topic-section {
+  margin-top: 48px;
+}
+
+.topic-section > h2 {
+  font-size: var(--step-2);
+  margin-bottom: 10px;
+}
+
+.topic-note {
+  font-size: var(--step--1);
+  color: var(--margin);
+  margin-bottom: 18px;
+}
+
+.weak-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.weak-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 22px;
+  background: var(--ink-raised);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--pencil);
+  border-radius: var(--radius);
+}
+
+.weak-item-info,
+.weak-item-score {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.weak-item-info strong {
+  font-weight: 600;
+  color: var(--paper);
+  overflow-wrap: anywhere;
+}
+
+.weak-item-info span,
+.weak-item-score span {
+  font-size: var(--step--1);
+  color: var(--margin);
+  overflow-wrap: anywhere;
+}
+
+.weak-item-score {
+  text-align: right;
+}
+
+.weak-item-score strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--step-2);
+  color: var(--pencil);
+}
+
+.topic-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+}
+
+.topic-table th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--margin);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.topic-table td {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--paper);
+}
+
+/* ---------- Quiz history: topic tag on each question ---------- */
+
+.review-topic {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 2px 10px;
+  font-size: var(--step--1);
+  color: var(--highlight);
+  border: 1px solid rgba(233, 194, 92, .4);
+  border-radius: 999px;
+}
+
+@media (max-width: 800px) {
+  .weak-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .weak-item-score {
+    text-align: left;
+  }
+}

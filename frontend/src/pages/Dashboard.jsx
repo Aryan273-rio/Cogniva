@@ -4,25 +4,25 @@ import CursorGlow from "../components/CursorGlow";
 
 const actions = [
     {
-        title: "📄 Upload Notes",
+        title: "Upload Notes",
         text: "Upload PDF study material for AI-powered learning.",
         to: "/upload",
         label: "Upload PDF",
     },
     {
-        title: "📚 Documents",
+        title: "Documents",
         text: "View, summarize and manage all your uploaded documents.",
         to: "/documents",
         label: "View Documents",
     },
     {
-        title: "🤖 AI Summary",
+        title: "AI Summary",
         text: "Generate concise AI summaries from your study material.",
         to: "/documents",
         label: "Generate Summary",
     },
     {
-        title: "📊 Analytics",
+        title: "Analytics",
         text: "Track quiz scores, study progress and overall performance.",
         to: "/analytics",
         label: "View Analytics",

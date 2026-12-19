@@ -6,7 +6,7 @@ from fastapi.concurrency import run_in_threadpool
 
 from config import settings
 from database import (
-    bookmarks_collection,
+    chat_sessions_collection,
     documents_collection,
     flashcards_collection,
     quiz_attempts_collection,
@@ -160,6 +160,6 @@ async def delete_document(
     await quizzes_collection.delete_many(scope)
     await quiz_attempts_collection.delete_many(scope)
     await flashcards_collection.delete_many(scope)
-    await bookmarks_collection.delete_many(scope)
+    await chat_sessions_collection.delete_many(scope)
 
     return {"message": "Document deleted successfully"}

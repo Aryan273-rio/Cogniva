@@ -24,10 +24,10 @@ const steps = [
 const features = [
     { title: "Summaries", text: "Key points, definitions and exam tips pulled out of long documents." },
     { title: "Quizzes", text: "Multiple-choice questions generated from your material, scored on submit." },
-    { title: "Flashcards", text: "Question and answer cards for quick revision, and bookmark the ones you want to keep." },
+    { title: "Flashcards", text: "Question and answer cards for quick revision, and save the ones you want to revisit." },
     { title: "AI tutor", text: "Ask a question about your document and get an answer from that document only." },
     { title: "Analytics", text: "Quiz scores, averages and recent attempts, so you know where to focus." },
-    { title: "Study history", text: "Every document, quiz and bookmark stays in one place for later." },
+    { title: "Study history", text: "Every document, quiz and chat stays in one place for later." },
 ];
 
 const sampleQuestion = {

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 
 import api from "../services/api";
+import RichText from "../components/RichText";
 
 function DocumentDetails() {
 
@@ -297,11 +298,7 @@ function DocumentDetails() {
 
                         ?
 
-                        <pre>
-
-                            {document.summary}
-
-                        </pre>
+                        <RichText text={document.summary} />
 
                         :
 
@@ -347,6 +344,9 @@ function DocumentDetails() {
 
                     }
 
+                </button>
+                <button onClick={() => navigate(`/quiz-history/${documentId}`)}>
+                    Quiz history
                 </button>
 
             </div>

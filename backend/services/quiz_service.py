@@ -1,13 +1,19 @@
 import json
 
 from services.llm_service import generate_text, parse_json
-from services.text_utils import chunk_text, sample_chunks
+from services.text_utils import chunk_text, sample_chunks, top_chunks
 
 NUM_QUESTIONS = 10
 CONTEXT_CHARS = 30_000
+FOCUS_CHUNKS = 6
+MAX_TOPIC_LENGTH = 60
 
 
-def _prompt(material: str) -> str:
+def _prompt(material: str, focus_topics: list[str] | None) -> str:
+    focus_rule = ""
+    if focus_topics:
+        focus_rule = f"- Focus only on these topics: {', '.join(focus_topics)}.\n"
+
     return f"""You are an AI teacher.
 
 Generate exactly {NUM_QUESTIONS} multiple choice questions from the study material.
@@ -15,11 +21,12 @@ Generate exactly {NUM_QUESTIONS} multiple choice questions from the study materi
 Rules:
 - Each question has exactly 4 options.
 - "answer" must be copied EXACTLY from the options (the full option text, not a letter).
+- "topic" is a short name (1 to 4 words) for the concept the question tests, such as "Krebs cycle".
 - Questions must be answerable from the material only.
-- Return ONLY a JSON array. No markdown, no explanation.
+{focus_rule}- Return ONLY a JSON array. No markdown, no explanation.
 
 Format:
-[{{"question": "...", "options": ["...", "...", "...", "..."], "answer": "..."}}]
+[{{"question": "...", "options": ["...", "...", "...", "..."], "answer": "...", "topic": "..."}}]
 
 Study material:
 
@@ -40,6 +47,7 @@ def _normalize(raw) -> list[dict]:
         question = item.get("question")
         options = item.get("options")
         answer = item.get("answer")
+        topic = item.get("topic")
 
         if not isinstance(question, str) or not question.strip():
             continue
@@ -59,19 +67,29 @@ def _normalize(raw) -> list[dict]:
         if answer not in options:
             continue
 
+        if isinstance(topic, str) and topic.strip():
+            topic = topic.strip()[:MAX_TOPIC_LENGTH]
+        else:
+            topic = "General"
+
         cleaned.append({
             "question": question.strip(),
             "options": options,
             "answer": answer,
+            "topic": topic,
         })
 
     return cleaned
 
 
-def generate_quiz(text: str) -> list[dict]:
-    material = "\n\n".join(sample_chunks(chunk_text(text), CONTEXT_CHARS))
+def generate_quiz(text: str, focus_topics: list[str] | None = None) -> list[dict]:
+    if focus_topics:
+        # Practice quizzes use only the passages that match the weak topics
+        material = "\n\n".join(top_chunks(chunk_text(text), " ".join(focus_topics), k=FOCUS_CHUNKS))
+    else:
+        material = "\n\n".join(sample_chunks(chunk_text(text), CONTEXT_CHARS))
 
-    raw = generate_text(_prompt(material), json_mode=True, max_output_tokens=4096)
+    raw = generate_text(_prompt(material, focus_topics), json_mode=True, max_output_tokens=4096)
 
     try:
         parsed = parse_json(raw)

@@ -1,0 +1,66 @@
+/* Rendered markdown and LaTeX (summaries, tutor answers, flashcards, quiz review) */
+.rich-text {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  line-height: 1.75;
+  color: var(--paper);
+  max-width: 70ch;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.rich-text > *:first-child { margin-top: 0; }
+.rich-text > *:last-child { margin-bottom: 0; }
+
+.rich-text p {
+  margin: 0 0 .9em;
+  max-width: none;
+  color: var(--paper);
+}
+
+.rich-text h1,
+.rich-text h2,
+.rich-text h3,
+.rich-text h4 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin: 1.2em 0 .4em;
+  color: var(--paper);
+}
+
+.rich-text h1 { font-size: 1.45rem; }
+
+.rich-text ul,
+.rich-text ol {
+  margin: 0 0 1em 1.3em;
+  display: flex;
+  flex-direction: column;
+  gap: .4em;
+}
+
+.rich-text li::marker { color: var(--highlight); }
+
+.rich-text strong {
+  font-weight: 600;
+  color: var(--paper);
+}
+
+.rich-text code {
+  font-family: var(--font-ui);
+  font-size: .9em;
+  padding: .1em .35em;
+  background: var(--ink-sunk);
+  border-radius: 3px;
+}
+
+.rich-text .katex {
+  color: var(--paper);
+  font-size: 1.05em;
+}
+
+.rich-text .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: .4em 0;
+}

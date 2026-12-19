@@ -89,8 +89,8 @@ function Login() {
             <span>Quiz results and averages on the Analytics page.</span>
           </li>
           <li>
-            <strong>Your bookmarks</strong>
-            <span>The flashcards you marked to review again.</span>
+            <strong>Your saved cards</strong>
+            <span>The flashcards you saved to review again.</span>
           </li>
         </ul>
       </aside>

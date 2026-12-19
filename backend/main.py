@@ -14,7 +14,6 @@ from routes.quiz import router as quiz_router
 from routes.analytics import router as analytics_router
 from routes.chat import router as chat_router
 from routes.flashcards import router as flashcards_router
-from routes.bookmarks import router as bookmarks_router
 
 
 @asynccontextmanager
@@ -60,4 +59,3 @@ app.include_router(quiz_router, prefix="/quiz", tags=["Quiz"])
 app.include_router(analytics_router, prefix="/analytics", tags=["Analytics"])
 app.include_router(chat_router, prefix="/chat", tags=["AI Chat"])
 app.include_router(flashcards_router, prefix="/flashcards", tags=["Flashcards"])
-app.include_router(bookmarks_router, prefix="/bookmarks", tags=["Bookmarks"])

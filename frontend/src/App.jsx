@@ -21,7 +21,7 @@ import Chat from "./pages/Chat";
 
 import Flashcards from "./pages/Flashcards";
 import StudyMode from "./pages/StudyMode";
-import Bookmarks from "./pages/Bookmarks";
+import QuizHistory from "./pages/QuizHistory";
 
 function App() {
 
@@ -141,10 +141,10 @@ function App() {
                 />
 
                 <Route
-                    path="/bookmarks"
+                    path="/quiz-history/:documentId"
                     element={
                         <ProtectedRoute>
-                            <Bookmarks />
+                            <QuizHistory />
                         </ProtectedRoute>
                     }
                 />

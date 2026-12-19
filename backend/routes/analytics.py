@@ -1,18 +1,19 @@
 from bson import ObjectId
 from fastapi import APIRouter, Depends
 
-from database import (
-    documents_collection,
-    quizzes_collection,
-    quiz_attempts_collection
-)
+from database import documents_collection, quizzes_collection, quiz_attempts_collection
 from dependencies import get_current_user
+from services.topic_stats import compute_topic_stats, is_weak
 
 router = APIRouter()
 
 
+def _percent(value: float) -> int:
+    return round(value * 100)
+
+
 @router.get("/")
-async def get_analytics(current_user=Depends(get_current_user)):
+async def get_analytics(current_user: dict = Depends(get_current_user)):
     user_id = str(current_user["_id"])
 
     total_documents = await documents_collection.count_documents({"user_id": user_id})
@@ -30,24 +31,23 @@ async def get_analytics(current_user=Depends(get_current_user)):
             "average_score": 0,
             "highest_score": 0,
             "lowest_score": 0,
-            "recent_attempts": []
+            "recent_attempts": [],
+            "topics": [],
+            "weak_topics": [],
         }
 
-    percentages = [a["percentage"] for a in attempts]
-
-    # Look up document names in one query instead of one per attempt (N+1 fix)
-    doc_ids = set()
-    for a in attempts:
-        if ObjectId.is_valid(a["document_id"]):
-            doc_ids.add(ObjectId(a["document_id"]))
-
+    # One query for all document names
+    doc_ids = {
+        ObjectId(a["document_id"]) for a in attempts if ObjectId.is_valid(a["document_id"])
+    }
     names = {}
     if doc_ids:
         async for doc in documents_collection.find(
-            {"_id": {"$in": list(doc_ids)}},
-            {"filename": 1}
+            {"_id": {"$in": list(doc_ids)}}, {"filename": 1}
         ):
             names[str(doc["_id"])] = doc["filename"]
+
+    percentages = [a["percentage"] for a in attempts]
 
     recent_attempts = [
         {
@@ -56,10 +56,40 @@ async def get_analytics(current_user=Depends(get_current_user)):
             "score": a["score"],
             "total": a["total"],
             "percentage": a["percentage"],
-            "submitted_at": a["submitted_at"]
+            "submitted_at": a["submitted_at"],
         }
         for a in attempts[:5]
     ]
+
+    # Accuracy across all documents
+    topics = [
+        {
+            "topic": stat["topic"],
+            "accuracy": _percent(stat["accuracy"]),
+            "correct": stat["correct"],
+            "total": stat["total"],
+        }
+        for stat in compute_topic_stats(attempts)
+    ]
+
+    # Weak topics are tracked per document, so each can be practised on its own
+    attempts_by_document: dict[str, list[dict]] = {}
+    for attempt in attempts:
+        attempts_by_document.setdefault(attempt["document_id"], []).append(attempt)
+
+    weak_topics = []
+    for document_id, document_attempts in attempts_by_document.items():
+        for stat in compute_topic_stats(document_attempts):
+            if is_weak(stat):
+                weak_topics.append({
+                    "document_id": document_id,
+                    "document_name": names.get(document_id, "Unknown Document"),
+                    "topic": stat["topic"],
+                    "accuracy": _percent(stat["accuracy"]),
+                    "correct": stat["correct"],
+                    "total": stat["total"],
+                })
+    weak_topics.sort(key=lambda item: item["accuracy"])
 
     return {
         "total_documents": total_documents,
@@ -68,5 +98,7 @@ async def get_analytics(current_user=Depends(get_current_user)):
         "average_score": round(sum(percentages) / len(percentages), 2),
         "highest_score": max(percentages),
         "lowest_score": min(percentages),
-        "recent_attempts": recent_attempts
+        "recent_attempts": recent_attempts,
+        "topics": topics,
+        "weak_topics": weak_topics[:6],
     }

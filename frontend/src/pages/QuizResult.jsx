@@ -117,7 +117,7 @@ function QuizResult() {
             <div className="score-card">
 
                 <h1>
-                    🎉 Quiz Completed
+                    Quiz Completed
                 </h1>
 
                 <h2>
@@ -141,20 +141,20 @@ function QuizResult() {
 
                     {result.percentage >= 80 && (
                         <p>
-                            🌟 Excellent! Outstanding performance.
+                            Excellent! Outstanding performance.
                         </p>
                     )}
 
                     {result.percentage >= 60 &&
                         result.percentage < 80 && (
                             <p>
-                                👍 Good job! Keep practicing.
+                                Good job! Keep practicing.
                             </p>
                         )}
 
                     {result.percentage < 60 && (
                         <p>
-                            📚 Review the document and try again.
+                            Review the document and try again.
                         </p>
                     )}
 
